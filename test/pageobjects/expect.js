@@ -1,7 +1,7 @@
 import { $ } from '@wdio/globals'
-import Page from './page.js';
+import BasePage from './base.js'
 
-class ExpectPage extends Page {
+class ExpectPage extends BasePage {
     get caseDataTypesExpect () {
         return $('span.fui-Subtitle1=Case Data Types');
     }

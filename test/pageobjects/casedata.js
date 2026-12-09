@@ -1,7 +1,7 @@
 import { $ } from '@wdio/globals'
-import Page from './page.js';
+import BasePage from './base.js'    
 
-class CaseDataPage extends Page {
+class CaseDataPage extends BasePage {
 
     get inputAddCase () {
         return $('input[data-testid="case-type-panel-type-input"]');

@@ -1,7 +1,7 @@
 import { expect } from '@wdio/globals'
-import LoginPage from '../pageobjects/login.page.js'
-import ExpectPage from '../pageobjects/expect.page.js'
-import CaseDataPage from '../pageobjects/casedata.page.js'
+import LoginPage from '../pageobjects/login.js'
+import ExpectPage from '../pageobjects/expect.js'
+import CaseDataPage from '../pageobjects/casedata.js'
 import {TEST_USER, TEST_PASS} from '../pageobjects/creds.js'
 
 const NAME_MAX = 75
