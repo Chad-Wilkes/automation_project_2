@@ -17,45 +17,34 @@ describe('My Login application', () => {
         await browser.refresh()
         await browser.pause(3000)
         await LoginPage.accountSettingsLink.click()
-        await browser.pause(3000)
         await LoginPage.dataTypesLink.click()
-        await browser.pause(3000)
         await expect(ExpectPage.caseDataTypesExpect).toBeExisting()
         await expect(ExpectPage.caseDataTypesExpect).toHaveText(
             expect.stringContaining('Case Data Types'))
-        await browser.pause(3000)
     })
 
     it('should add check for empty string', async () => {
         await CaseDataPage.addCaseDataType('')
-        await browser.pause(2000)
         await expect(CaseDataPage.btnAddCase).toBeDisabled()
-        await browser.pause(2000)
     })
 
     it('should add check for empty space', async () => {
         await CaseDataPage.addCaseDataType(' ')
-        await browser.pause(2000)
         await expect(ExpectPage.validationMessage).toHaveText('Cannot be blank')
-        await browser.pause(2000)
     })
 
     it('should add a valid new case data type', async () => {
         await CaseDataPage.addCaseDataType('valid new Case Type')
-        await browser.pause(2000)
         await expect(ExpectPage.newValidCaseTypeExpect).toBeExisting()
         await expect(ExpectPage.newValidCaseTypeExpect).toHaveText(
             expect.stringContaining('valid new Case Type'))
-        await browser.pause(2000)
     })
 
     it('should add a valid duplicate case-insensitive case data type', async () => {
         await CaseDataPage.addCaseDataType('Valid New case type')
-        await browser.pause(2000)
         await expect(ExpectPage.duplicateCaseInsensitiveExpect).toBeExisting()
         await expect(ExpectPage.duplicateCaseInsensitiveExpect).toHaveText(
             expect.stringContaining('Valid New case type'))
-        await browser.pause(2000)
     })
 
     it('saves a name at exactly 75 characters', async () => {
@@ -71,7 +60,6 @@ describe('My Login application', () => {
 
     it('should reject special characters', async () => {
         await CaseDataPage.inputAddCase.setValue('!@#$%^&*()_+')
-        await browser.pause(2000)
         await expect(ExpectPage.validationMessage).toHaveText('Contains invalid characters')
     })
 })
